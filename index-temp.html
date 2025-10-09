@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitio en Mantenimiento</title>
+    <style>
+        /* Estilos generales y de la página */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6; /* Un gris muy claro */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        /* Contenedor principal */
+        .container {
+            padding: 40px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Título principal */
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        /* Párrafo de descripción */
+        p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        /* Contenedor de la cuenta atrás */
+        #countdown {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 40px;
+            color: #007BFF; /* Azul brillante */
+        }
+        
+        #countdown span {
+            padding: 0 10px;
+        }
+
+        /* Botón de contacto */
+        .contact-button {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            color: white;
+            background-color: #007BFF;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-button:hover {
+            background-color: #0056b3; /* Azul más oscuro al pasar el ratón */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🛠️ Sitio en Mantenimiento</h1>
+        <p>Estamos realizando mejoras. Volveremos a estar en línea pronto.</p>
+        
+        <div id="countdown">
+            <span id="hours">07</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+        </div>
+        
+        <a href="mailto:tuemail@dominio.com" class="contact-button">Contactar con Soporte</a>
+    </div>
+
+    <script>
+        // --- LÓGICA DE LA CUENTA ATRÁS ---
+
+        // 1. Establecer la fecha y hora de finalización (7 horas desde ahora)
+        const countdownHours = 7;
+        const targetDate = new Date().getTime() + (countdownHours * 60 * 60 * 1000);
+
+        // 2. Actualizar el contador cada segundo
+        const interval = setInterval(function() {
+            // Obtener la fecha y hora actual
+            const now = new Date().getTime();
+            
+            // Calcular la distancia entre ahora y la fecha objetivo
+            const distance = targetDate - now;
+            
+            // 3. Cálculos de tiempo para horas, minutos y segundos
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Función para añadir un cero delante si el número es menor que 10
+            function formatTime(time) {
+                return time < 10 ? '0' + time : time;
+            }
+
+            // 4. Mostrar el resultado en los elementos con id="hours", "minutes", "seconds"
+            document.getElementById("hours").innerText = formatTime(hours);
+            document.getElementById("minutes").innerText = formatTime(minutes);
+            document.getElementById("seconds").innerText = formatTime(seconds);
+            
+            // 5. Si la cuenta atrás ha terminado, mostrar un mensaje
+            if (distance < 0) {
+                clearInterval(interval);
+                document.getElementById("countdown").innerText = "¡Ya estamos de vuelta!";
+            }
+        }, 1000); // Se ejecuta cada 1000 milisegundos (1 segundo)
+    </script>
+
+</body>
+</html>
