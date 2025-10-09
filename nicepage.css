@@ -13178,7 +13178,7 @@ img.u-image,
 }
 .u-layout-col,
 .u-layout-row {
-  flex: 1 1 auto;
+  flex: auto;
 }
 .u-layout-row > * {
   max-height: 100%;
@@ -46108,6 +46108,10 @@ a.u-link.u-text-hover-color-var:hover {
 /*end-variables sitestylecss*/
  .u-header {
   background-image: none;
+  background-color: #ffa23e;
+  /* border-bottom: 1px solid black; */
+  box-shadow: 0 3px 5px black;
+  padding-bottom: 20px;
 }
 
 .u-header .u-sheet-1 {

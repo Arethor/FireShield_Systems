@@ -1,3 +1,20 @@
+.color-fuego {
+  color: #f13d2c;
+}
+
+.sombreado-fotos {
+  box-shadow: 3px 3px 8px black !important;
+}
+
+.atomarporculo {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr 1fr;
+
+  justify-content: center;
+  align-items: center;
+}
+
 .u-section-1 .u-sheet-1 {
   min-height: 962px;
 }
@@ -88,6 +105,7 @@
   min-height: 598px;
   background-repeat: no-repeat;
   background-image: url("images/642.jpg");
+  box-shadow: 3px 3px 8px black;
 }
 
 .u-section-1 .u-container-layout-4 {
